@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>CABEZA DE GUERRA · Instrucciones</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+@page{size:148mm 210mm;margin:0}
+.pag{width:148mm;height:210mm;padding:13mm 12mm 16mm}
+body{font-size:9.6pt}
+.portada{background:var(--noche);color:var(--papel);padding:0;display:flex;flex-direction:column}
+.portada .arriba{padding:12mm 12mm 0}
+.portada .marca{font-family:"Pixel";font-size:7pt;color:var(--amarillo);letter-spacing:.1em}
+.portada h1{font-size:52pt;line-height:.9;margin-top:7mm;text-transform:uppercase;color:#fff}
+.portada h1 span{color:var(--amarillo)}
+.portada .sub{font-family:"Cond";font-weight:700;font-size:13pt;color:var(--cian);margin-top:3mm;text-transform:uppercase;letter-spacing:.04em}
+.portada .heroe{flex:1;display:flex;align-items:center;justify-content:center;gap:12mm}
+.portada .heroe img{width:46mm}
+.portada .heroe img.malo{width:30mm;opacity:.9}
+.portada .abajo{background:var(--tinta);padding:5mm 12mm;display:flex;justify-content:space-between;align-items:center}
+.portada .abajo .pixel{font-size:8pt;color:var(--papel)}
+.portada .abajo .ano{font-family:"Pixel";font-size:14pt;color:#9a9a9a}
+.contra{background:var(--noche);color:var(--papel);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.contra .ano{font-family:"Pixel";font-size:22pt;color:#9a9a9a;margin-top:8mm}
+.ctl td:first-child{width:30%;font-weight:600}
+.fase-cab{display:flex;align-items:baseline;gap:3mm}
+.pag .cap{width:auto;max-width:100%;height:70mm;margin:0 auto}
+.pag .pie{text-align:center}
+.folio{bottom:6mm}
+</style></head><body>
+
+<section class="pag portada">
+  <div class="arriba">
+    <div class="marca">CARTUCHO PARA ATARI 2600</div>
+    <h1>Cabeza<br>de <span>Guerra</span></h1>
+    <div class="sub">Manual de instrucciones</div>
+  </div>
+  <div class="heroe">
+    <img class="spr" src="spr/heroe.png" alt="TUERCA">
+    <img class="spr malo" src="spr/villano.png" alt="CONTRATUERCA">
+  </div>
+  <div class="franja"></div>
+  <div class="abajo"><span class="pixel">1 JUGADOR · JOYSTICK</span><span class="ano">2026</span></div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">01</span>La historia</h2>
+  <p class="lead">La corporación CMP Vértice está construyendo Juicio Final, un misil definitivo con el que piensa chantajear a la humanidad.</p>
+  <p>El plan es sencillo: cobrar a todas las naciones un impuesto «por la paz» a cambio de no usarlo contra ninguna. Si llegara a lanzarlo, sería el fin del mundo.</p>
+  <p>En esa fábrica de alta tecnología vigilaba TUERCA, una cabeza droide con un cañón incorporado. Un día, Michi, el gato que vive en la fábrica, provocó un cruce de cables y, al parecer, TUERCA ganó conciencia.</p>
+  <p>TUERCA no puede permitir que Juicio Final se haga realidad, ni que ponga en peligro a su amigo Michi. Así que está dispuesto a desbaratar el plan de la manera más eficaz posible: a cañonazo limpio.</p>
+  <div class="caja roja"><b>¡No dispares al gato!</b> Michi está de tu parte. Si le das, la pantalla se encargará de que todo el mundo se entere.</div>
+  <img class="cap" src="caps/titulo.png" alt="Pantalla de título" style="margin-top:5mm">
+  <div class="pie">La pantalla de título. Pulsa FIRE o RESET para empezar.</div>
+  <div class="folio">2</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">02</span>Controles</h2>
+  <p>Conecta el joystick en el puerto izquierdo. Todo se juega con la palanca y el botón.</p>
+  <table class="ctl">
+    <tr><th>Mando</th><th>Qué hace</th></tr>
+    <tr><td>FIRE o RESET</td><td>Empieza la partida desde la pantalla de título.</td></tr>
+    <tr><td>Izquierda / derecha</td><td><b>Fase 1:</b> mueve a TUERCA por la banda central.</td></tr>
+    <tr><td>FIRE</td><td><b>Fase 1:</b> dispara hacia arriba.</td></tr>
+    <tr><td>Abajo + FIRE</td><td><b>Fase 1:</b> dispara hacia abajo.</td></tr>
+    <tr><td>Izquierda o derecha + FIRE</td><td><b>Fase 1:</b> dispara en diagonal, arriba o abajo.</td></tr>
+    <tr><td>Palanca en 8 direcciones</td><td><b>Fases 2 y 3:</b> vuelo libre por la pantalla, con inercia.</td></tr>
+    <tr><td>FIRE</td><td><b>Fases 2 y 3:</b> dispara hacia donde apunta la palanca. Sin dirección, hacia arriba. El disparo horizontal va más rápido.</td></tr>
+  </table>
+  <p>TUERCA tiene un solo rayo en pantalla: hasta que el anterior no impacta o sale, no hay otro.</p>
+  <h3>El marcador</h3>
+  <img class="cap" src="caps/int_fase1.png" alt="Marcador" style="height:38mm">
+  <div class="pie">Puntuación en el centro y vidas a los dos lados, como cuadros rojos. La línea amarilla sobre la puntuación es la mecha de la fase: se va consumiendo.</div>
+  <p style="margin-top:3mm">Empiezas con <b>3 vidas</b>. Se acaba la partida al perder la última.</p>
+  <div class="folio">3</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">03</span>Fase 1 · La plataforma</h2>
+  <p class="lead">Que no llenen el depósito del misil.</p>
+  <img class="cap" src="caps/f1.png" alt="Fase 1">
+  <div class="pie">TUERCA en la banda central. Los droides obreros llevan el combustible a la columna derecha.</div>
+  <ul style="margin-top:3mm">
+    <li>Los <b>droides obreros</b> llevan una carga de combustible a la columna derecha, la vacían y vuelven sin nada a por otra. Tres cargas suben un nivel, y con seis niveles el depósito está lleno.</li>
+    <li>Si abates a un obrero, su banda queda vacía un momento hasta que entra otro.</li>
+    <li>El <b>Capataz</b> dirige la obra desde la banda de arriba. Antes de disparar se para y parpadea, y su rayo baja hacia ti. Puedes tumbarlo de un disparo, pero vuelve al poco.</li>
+    <li><b>Michi</b> te ayuda: cada vez que llega a la columna, vacía un nivel de combustible. ¡No le dispares!</li>
+    <li>Los <b>smileys de bonus</b> aparecen a ratos, quietos. Dispárales: valen 500 puntos.</li>
+  </ul>
+  <div class="caja"><b>Dos salidas.</b> Si la mecha se agota antes de que llenen el depósito, TUERCA entra en la fábrica sin ser visto. Si lo llenan, la fábrica estará en <b>alerta</b>.</div>
+  <div class="folio">4</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">04</span>Fase 2 · La fábrica</h2>
+  <p class="lead">Destruye las ojivas y esquiva al Capataz.</p>
+  <img class="cap" src="caps/f2.png" alt="Fase 2">
+  <div class="pie">Las ojivas llegan por la cinta de abajo. El Capataz mecánico te persigue.</div>
+  <ul style="margin-top:3mm">
+    <li>Ahora TUERCA <b>vuela libre</b> por toda la pantalla.</li>
+    <li>Las <b>ojivas</b> están en la banda de abajo, que es <b>zona protegida</b>: no puedes bajar a ella, tienes que disparar desde arriba, en vertical o en diagonal. Cada ojiva cae de un disparo.</li>
+    <li>El <b>Capataz mecánico</b> quiere destruirte y te sigue por toda la pantalla. Es invencible, y tocarlo es perder una vida. Dispárale para que deje de seguirte unos instantes.</li>
+    <li>En alerta, y a partir de la segunda vuelta, el Capataz también dispara cuando te tiene a su altura.</li>
+    <li>No le des al gato: Michi también anda por la fábrica.</li>
+  </ul>
+  <div class="caja">Destruye todas las ojivas antes de que se agote la mecha y la fase 3 empezará tranquila. Si se agota, empezará en <b>alerta</b>, con una CONTRATUERCA más dura.</div>
+  <div class="folio">5</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">05</span>Fase 3 · CONTRATUERCA</h2>
+  <p class="lead">CONTRATUERCA, tu reverso malvado, hace su aparición junto a las torretas de élite de Vértice. Destruye las torretas y acaba con tu sombra maligna en la confrontación final.</p>
+  <img class="cap" src="caps/f3.png" alt="Fase 3">
+  <div class="pie">CONTRATUERCA arriba, TUERCA en el centro y las torretas de élite abajo.</div>
+  <ul style="margin-top:3mm">
+    <li>CONTRATUERCA <b>solo recibe daño con la boca abierta</b>, cuando dispara. Con la boca cerrada los tiros rebotan con un «clinc».</li>
+    <li>Mientras tiene la boca abierta se queda quieta: es tu momento.</li>
+    <li>A media vida baja a la segunda banda: más peligrosa y más expuesta. No la toques.</li>
+    <li>Las <b>torretas de élite</b> de abajo disparan hacia arriba y se destruyen una a una. Acabar con las tres da 1.000 puntos extra.</li>
+  </ul>
+  <div class="caja roja">Si la mecha se agota, CONTRATUERCA huye con los controles, el misil despega y pierdes una vida. Ganes o pierdas, se vuelve a la plataforma en la vuelta siguiente, con más dificultad.</div>
+  <div class="folio">6</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">06</span>Puntuación</h2>
+  <table>
+    <tr><th>Fase</th><th>Acción</th><th style="text-align:right">Puntos</th></tr>
+    <tr><td>1</td><td>Obrero abatido</td><td class="n">100</td></tr>
+    <tr><td>1</td><td>Capataz tumbado</td><td class="n">300</td></tr>
+    <tr><td>1</td><td>Smiley de bonus</td><td class="n">500</td></tr>
+    <tr><td>2</td><td>Ojiva</td><td class="n">200</td></tr>
+    <tr><td>2</td><td>Empujón al Capataz</td><td class="n">50</td></tr>
+    <tr><td>3</td><td>Impacto en CONTRATUERCA</td><td class="n">300</td></tr>
+    <tr><td>3</td><td>Torreta destruida</td><td class="n">250</td></tr>
+    <tr><td>3</td><td>Las tres torretas</td><td class="n">+1.000</td></tr>
+    <tr><td>3</td><td>CONTRATUERCA derrotada</td><td class="n">5.000</td></tr>
+    <tr><td>1 y 2</td><td>Disparar al gato</td><td class="n">vergüenza</td></tr>
+  </table>
+  <h3>Cada vuelta, más difícil</h3>
+  <ul>
+    <li>Fase 1: la mecha se consume más rápido y el Capataz apunta y dispara más a menudo. En la primera vuelta deja caer el rayo sin apuntar.</li>
+    <li>Fase 2: dos ojivas más por vuelta (empiezas con 8).</li>
+    <li>Fase 3: CONTRATUERCA aguanta 8 impactos en la primera vuelta y 4 más en cada vuelta, y 4 más en alerta.</li>
+  </ul>
+  <div class="folio">7</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">07</span>Quién es quién</h2>
+  <table>
+    <tr><td style="width:34mm"><img class="spr" src="spr/m_tuerca.png" style="height:12mm"></td><td><b>TUERCA.</b> Tú. Cabeza droide con cañón incorporado y, gracias a un cruce de cables, conciencia.</td></tr>
+    <tr><td><img class="spr" src="spr/m_contra.png" style="height:12mm"></td><td><b>CONTRATUERCA.</b> Tu reverso malvado. Solo es vulnerable con la boca abierta.</td></tr>
+    <tr><td><img class="spr" src="spr/m_capataz.png" style="height:12mm"></td><td><b>El Capataz.</b> Dirige a los obreros desde arriba y, en la fábrica, quiere destruirte.</td></tr>
+    <tr><td><img class="spr" src="spr/m_obrero.png" style="height:12mm"></td><td><b>Droide obrero.</b> Lleva combustible al misil y vuelve a por más.</td></tr>
+    <tr><td><img class="spr" src="spr/m_michi.png" style="height:12mm"></td><td><b>Michi.</b> El gato de la fábrica y amigo de TUERCA. Vacía un nivel de combustible cada vez que llega. ¡No le dispares!</td></tr>
+    <tr><td><img class="spr" src="spr/m_bonus.png" style="height:12mm"></td><td><b>Smiley de bonus.</b> Aparece a ratos. 500 puntos.</td></tr>
+    <tr><td><img class="spr" src="spr/m_pieza.png" style="height:12mm"></td><td><b>Ojiva.</b> Fase 2. Cae de un disparo.</td></tr>
+    <tr><td><img class="spr" src="spr/m_torreta.png" style="height:12mm"></td><td><b>Torreta de élite.</b> Fase 3. Dispara hacia arriba.</td></tr>
+  </table>
+  <div class="folio">8</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">08</span>Consejos de un veterano</h2>
+  <ul>
+    <li>En la fase 1, el Capataz avisa: cuando se para y parpadea, apártate. Su rayo tarda en bajar.</li>
+    <li>Tumbar al Capataz te da un respiro, pero son los obreros los que llenan el depósito. Prioriza a los que llevan carga.</li>
+    <li>Las diagonales llegan a bandas donde el disparo recto no alcanza: apúntalas con la palanca a la vez que disparas.</li>
+    <li>En la fábrica, un disparo al Capataz lo frena y lo empuja. Úsalo para ganar distancia, no para pelear.</li>
+    <li>Dispara a las ojivas desde justo encima de la banda protegida: el tiro llega antes.</li>
+    <li>Con CONTRATUERCA, espera a que abra la boca. Disparar con la boca cerrada solo te gasta el rayo.</li>
+    <li>Las torretas no son obligatorias, pero quitarlas despeja el fuego cruzado y da 1.000 puntos.</li>
+  </ul>
+  <img class="cap" src="caps/f3_final2.png" alt="Final de CONTRATUERCA" style="margin-top:4mm">
+  <div class="pie">Así acaba tu sombra maligna cuando todo sale bien.</div>
+  <div class="folio">9</div>
+</section>
+
+<section class="pag contra">
+  <img class="spr" src="spr/heroe.png" style="width:34mm">
+  <div class="ano">2026</div>
+</section>
+
+</body></html>

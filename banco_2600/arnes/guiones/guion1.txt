@@ -1,0 +1,10 @@
+# frames inicio fin botones (U D L R F)
+60 110 RU
+111 112 F
+130 131 F
+150 200 LD
+201 202 F
+220 221 F
+240 300 R
+260 261 F
+280 281 F

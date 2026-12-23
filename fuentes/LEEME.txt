@@ -1,0 +1,62 @@
+CABEZA DE GUERRA - Atari 2600
+2026
+Version 1.0
+
+La corporacion CMP Vertice construye Juicio Final, un misil definitivo
+para cobrar a todas las naciones un impuesto "por la paz". TUERCA, la
+cabeza droide que vigilaba la fabrica, gano conciencia por un cruce de
+cables que provoco Michi, el gato de la fabrica. Ahora va a desbaratar
+el plan a canonazos.
+
+ROM: CABEZA_DE_GUERRA_v1.0.bin (16K, bancos F6, NTSC)
+Documentacion: Instrucciones, Atlas y Memoria del proyecto (PDF).
+
+Controles
+  Titulo: FIRE o RESET para empezar.
+  Fase 1: izquierda/derecha mueve a TUERCA en la banda central.
+          FIRE dispara arriba; abajo + FIRE dispara abajo;
+          con izquierda o derecha a la vez, en diagonal.
+  Fases 2 y 3: vuelo libre en 8 direcciones; FIRE dispara hacia donde
+          apunta el joystick (sin direccion: arriba).
+
+Fases
+  1  Plataforma: que los droides obreros no llenen el deposito de
+     combustible del misil; no dispares al gato. Michi vacia un nivel
+     cada vez que llega; los smileys de bonus dan 500 puntos.
+     Mecha agotada: fase 2 tranquila. Deposito lleno: fase 2 en alerta.
+  2  Fabrica: destruye las ojivas disparando desde arriba (la banda de
+     abajo es zona protegida). El Capataz mecanico te sigue y es
+     invencible: dispararle lo frena unos instantes. En alerta dispara.
+  3  CONTRATUERCA, tu reverso malvado (arriba), solo recibe dano con la
+     boca abierta. Las torretas de elite de abajo disparan hacia arriba
+     y se destruyen.
+  Tras la fase 3 se vuelve a la fase 1 con mas dificultad.
+
+Ensamblar
+  python3 tools/gen_text.py        (regenera text_data.asm)
+  dasm cdg.asm -f3 -ocdg.bin -I<ruta de vcs.h y macro.h>
+
+Archivos
+  cdg.asm      mapa de RAM y bancos
+  common.asm   marcador, sonido, puntuacion, saltos entre bancos
+  bank0.asm    titulo, interludios y fin de partida
+  phase1.asm   fase 1 (kernel de bandas)
+  bank2.asm    fases 2 y 3 (kernel de vuelo libre)
+  bank3.asm    logica de enemigos de las fases 2 y 3
+  text_data.asm  textos de 48 px (generado)
+  tools/gen_text.py  generador de textos
+  tools/mkdebug.py   ROM de prueba que arranca en la fase 2 o 3
+
+Historial
+  v0.1  primera partida completa: tres fases, titulo y fin de partida
+  v0.2  Capataz de la fase 1 menos certero
+  v0.3  obreros que van y vuelven, smiley de bonus, Michi como aliado
+  v0.4  Capataz y CONTRATUERCA menos francotiradores en fases 2 y 3
+  v0.5  banda de abajo protegida; el Capataz persigue sin saltos y el
+        disparo lo frena
+  v0.6  explosiones con fogonazo, anillo y humo; destellos de bandas;
+        estampidos de ruido; gran final de CONTRATUERCA; la logica de
+        enemigos pasa al banco 3
+  v0.7  titulo solo con "2026"; arreglada la raya del GAME OVER;
+        Capataz de la primera vuelta sin apuntar
+  v1.0  version final, con instrucciones, atlas y memoria del proyecto

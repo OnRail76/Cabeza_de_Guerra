@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>CABEZA DE GUERRA · Memoria del proyecto</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+@page{size:210mm 297mm;margin:0}
+.pag{width:210mm;height:297mm;padding:16mm 17mm 18mm}
+.portada{background:var(--noche);color:var(--papel);padding:0;display:flex;flex-direction:column}
+.portada .arriba{padding:18mm 17mm 0}
+.portada .marca{font-family:"Pixel";font-size:8pt;color:var(--amarillo)}
+.portada h1{font-size:64pt;line-height:.9;margin-top:8mm;text-transform:uppercase;color:#fff}
+.portada h1 span{color:var(--amarillo)}
+.portada .sub{font-family:"Cond";font-weight:700;font-size:18pt;color:var(--cian);margin-top:4mm;text-transform:uppercase}
+.portada .mid{flex:1;display:flex;align-items:center;justify-content:center}
+.portada .mid img{width:150mm;image-rendering:pixelated;border:1.5mm solid #000}
+.portada .abajo{background:var(--tinta);padding:6mm 17mm;display:flex;justify-content:space-between;font-family:"Pixel";font-size:8pt}
+.ficha td:first-child{width:42mm;font-weight:600}
+.bancos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:3mm 0 2mm}
+.banco{background:#fff;border:.4mm solid var(--linea);border-top:2.2mm solid var(--amarillo);padding:2.5mm 3mm;font-size:8.6pt}
+.banco b{font-family:"Cond";font-size:11pt;text-transform:uppercase;display:block;margin-bottom:1mm}
+.banco .libre{font-family:"Mono";font-size:7.5pt;color:var(--gris);margin-top:1.5mm;display:block}
+.comun{background:var(--tinta);color:var(--papel);padding:2.2mm 3mm;font-size:8.6pt;border-radius:.6mm}
+.flechas{display:flex;justify-content:space-around;font-family:"Mono";font-size:7.5pt;color:var(--gris);margin:1.5mm 0}
+.cuadro{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:2mm 0 1mm;font-size:7.6pt;text-align:center}
+.cuadro div{padding:2mm 1mm;color:#fff;font-weight:600}
+.cuadro .vs{background:#3b3b4a}.cuadro .vb{background:#5c5c70}.cuadro .k{background:#2c6fb7}.cuadro .os{background:#5c5c70}
+td.v{font-family:"Pixel";font-size:7pt;white-space:nowrap;color:var(--rojo)}
+.cita{font-family:"Plex";font-style:italic;color:#3e3a33;border-left:1mm solid var(--rojo);padding:1mm 0 1mm 3mm;margin:2mm 0 3mm}
+</style></head><body>
+
+<section class="pag portada">
+  <div class="arriba">
+    <div class="marca">CARTUCHO PARA ATARI 2600 · 2026</div>
+    <h1>Cabeza<br>de <span>Guerra</span></h1>
+    <div class="sub">Memoria del proyecto · versión 1.0</div>
+  </div>
+  <div class="mid"><img src="caps/f1.png" alt=""></div>
+  <div class="franja"></div>
+  <div class="abajo"><span>DISEÑO · CONSTRUCCIÓN · VERIFICACIÓN</span><span>v1.0</span></div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">01</span>Ficha</h2>
+  <p class="lead">CABEZA DE GUERRA es un juego original de acción para Atari 2600 en tres fases, cerrado como versión 1.0 el 18 de diciembre de 2026.</p>
+  <table class="ficha">
+    <tr><th>Dato</th><th>Valor</th></tr>
+    <tr><td>Plataforma</td><td>Atari 2600, NTSC, joystick, 1 jugador</td></tr>
+    <tr><td>ROM</td><td>16 KB, cambio de bancos F6 (4 bancos de 4 KB)</td></tr>
+    <tr><td>Cuadro</td><td>262 líneas exactas en todas las pantallas</td></tr>
+    <tr><td>Fuente</td><td>Ensamblador 6502 para dasm, unas 3.800 líneas en 6 archivos, más los textos generados</td></tr>
+    <tr><td>ROM libre</td><td>Unos 3,9 KB, casi todos en el banco 3</td></tr>
+    <tr><td>Créditos en pantalla</td><td>Solo «2026», como un cartucho misterioso</td></tr>
+    <tr><td>Diseño y dirección</td><td>Tony C. Ware</td></tr>
+    <tr><td>Programación y documentación</td><td>Claude</td></tr>
+  </table>
+  <h3>Qué es el juego</h3>
+  <p>La corporación CMP Vértice construye Juicio Final, un misil definitivo para cobrar a todas las naciones un impuesto «por la paz». TUERCA, la cabeza droide que vigilaba la fábrica, ganó conciencia por un cruce de cables que provocó Michi, el gato de la fábrica. Ahora sabotea el plan a cañonazos en tres fases.</p>
+  <ul>
+    <li><b>Fase 1:</b> impedir que los droides obreros y su Capataz llenen el depósito de combustible del misil, con la ayuda de Michi.</li>
+    <li><b>Fase 2:</b> destruir las ojivas mientras el Capataz mecánico le persigue.</li>
+    <li><b>Fase 3:</b> acabar con las torretas de élite y con CONTRATUERCA, su reverso malvado.</li>
+  </ul>
+  <p>Tras la tercera fase se vuelve a la primera con más dificultad. La historia definitiva la escribió Tony para la v1.0.</p>
+  <h3>De dónde viene</h3>
+  <p>Nació de algo parecido al juego «perdido» de El Equipo A para 2600, que a su vez era un cambio de piel de Saboteur. El objetivo nunca fue copiarlo, sino tomar su enfoque: el protagonista en el centro disparando a las demás bandas, colores de recreativa y sprites multicolor.</p>
+  <div class="cita">«No quiero copiarlo, pero al menos sí tener mínimo ese enfoque, esa calidad.»</div>
+  <div class="folio">2</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">02</span>Cómo se hizo</h2>
+  <p class="lead">El juego pasó por tres prototipos y ocho versiones. Casi cada versión responde a una partida de Tony y a lo que echó en falta.</p>
+  <table>
+    <tr><th style="width:24mm">Versión</th><th>Qué cambió</th></tr>
+    <tr><td class="v">GDD</td><td>Revisión del documento de diseño original. Se acerca la estructura a la del juego de referencia para que el kernel sea tan seguro como el suyo. Nacen el título CABEZA DE GUERRA y CONTRATUERCA.</td></tr>
+    <tr><td class="v">PROTO 1</td><td>Kernel de bandas de la fase 1, medido a 262 líneas.</td></tr>
+    <tr><td class="v">PROTO 2</td><td>Bandas de color, TUERCA en el centro y sprites multicolor, a partir de la captura de referencia de Tony.</td></tr>
+    <tr><td class="v">PROTO 3</td><td>Disparo arriba, abajo y en diagonal; cabezas de Michi como aliadas; el Capataz arriba, que se puede abatir y vuelve.</td></tr>
+    <tr><td class="v">v0.1</td><td>Primera partida completa: tres fases, vuelo libre en las fases 2 y 3, pantalla de título, interludios y fin de partida.</td></tr>
+    <tr><td class="v">v0.2</td><td>El Capataz de la fase 1 deja de ser un francotirador.</td></tr>
+    <tr><td class="v">v0.3</td><td>Fuera las moscas de carga, que no se entendían. Entra el smiley de bonus, estático. Los obreros dejan la carga y vuelven sin ella, como en el original.</td></tr>
+    <tr><td class="v">v0.4</td><td>Capataz y CONTRATUERCA menos certeros en las fases 2 y 3.</td></tr>
+    <tr><td class="v">v0.5</td><td>La banda de abajo pasa a ser zona protegida. El Capataz persigue sin teletransportarse y el disparo lo frena.</td></tr>
+    <tr><td class="v">v0.6</td><td>Explosiones en tres fotogramas, destellos de bandas, estampidos de ruido y gran final de CONTRATUERCA. La lógica de enemigos pasa al banco 3.</td></tr>
+    <tr><td class="v">v0.7</td><td>Título solo con «2026». Arreglada la raya del GAME OVER. El Capataz de la primera vuelta deja de apuntar.</td></tr>
+    <tr><td class="v">v1.0</td><td>Versión final con instrucciones, atlas y esta memoria.</td></tr>
+  </table>
+  <div class="folio">3</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">03</span>Decisiones de diseño</h2>
+  <p class="lead">Las decisiones importantes salieron de jugar, no del papel. Esta es la lista, con su motivo.</p>
+  <table>
+    <tr><th style="width:52mm">Decisión</th><th>Por qué</th></tr>
+    <tr><td>Un enemigo por banda, sin parpadeo</td><td>Es la estructura del juego de referencia y la que mejor aguanta el kernel de la 2600.</td></tr>
+    <tr><td>El rayo de TUERCA es la bola de la TIA</td><td>Con un misil, las copias de los sprites lo triplicaban: se disparaba en tres sitios a la vez.</td></tr>
+    <tr><td>Disparo en 8 direcciones</td><td>Tony quería poder apuntar arriba, abajo y en diagonal para frenar a los obreros.</td></tr>
+    <tr><td>Michi, el gato de la fábrica</td><td>Guiño a uno de los gatos de Tony. En la historia es quien da conciencia a TUERCA; en el juego vacía combustible del depósito y castiga el gatillo fácil con la pantalla en rosa.</td></tr>
+    <tr><td>Obreros que van y vuelven</td><td>En el original dejaban la carga y regresaban sin ella; una hilera continua no se sentía bien.</td></tr>
+    <tr><td>Smiley de bonus estático</td><td>Sustituye a unas moscas que no se entendían. Aporta variedad y puntos sin enredar.</td></tr>
+    <tr><td>Vuelo libre en las fases 2 y 3</td><td>Como en el original, la cabeza se mueve por toda la pantalla.</td></tr>
+    <tr><td>Fase 2 sin espejos ni blindaje</td><td>Se parecía demasiado al juego de referencia. Disparo directo a la ojiva y un Capataz invencible que persigue: más barato y con más presión.</td></tr>
+    <tr><td>CONTRATUERCA en lugar del helicóptero</td><td>Una cabeza contra su reverso malvado da lógica al universo y cuesta casi cero en arte: el mismo dibujo con otra paleta.</td></tr>
+    <tr><td>Torretas de élite abajo en la fase 3</td><td>Fuego cruzado que se puede destruir, con bonus por limpiar la línea.</td></tr>
+    <tr><td>Banda de abajo protegida</td><td>Si TUERCA podía bajar, acababa con ojivas y torretas sin mirar.</td></tr>
+    <tr><td>Capataz que persigue y se frena</td><td>Teletransportarse era injusto. Ahora sigue sin saltos y cada disparo lo empuja.</td></tr>
+    <tr><td>Enemigos sin puntería perfecta</td><td>Aviso antes de disparar, rayos que se pueden esquivar y, en la primera vuelta, un Capataz que no apunta.</td></tr>
+    <tr><td>Explosiones sin temblor de pantalla</td><td>El temblor ponía en riesgo las 262 líneas; el destello de bandas da el golpe sin ese riesgo.</td></tr>
+    <tr><td>Créditos solo con el año</td><td>Un cartucho misterioso, sin nombres en pantalla.</td></tr>
+  </table>
+  <div class="folio">4</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">04</span>Cómo funciona por dentro</h2>
+  <p class="lead">Cuatro bancos de 4 KB, uno por tarea, con un bloque común idéntico en los cuatro para saltar entre ellos.</p>
+  <div class="bancos">
+    <div class="banco"><b>Banco 0</b>Título, interludios de fase y fin de partida. Textos de 48 píxeles.<span class="libre">612 bytes libres</span></div>
+    <div class="banco"><b>Banco 1</b>Fase 1 completa: kernel de bandas, obreros, Michi, Capataz y depósito.<span class="libre">540 bytes libres</span></div>
+    <div class="banco"><b>Banco 2</b>Fases 2 y 3: kernel de vuelo libre, colisiones, puntuación y sprites.<span class="libre">278 bytes libres</span></div>
+    <div class="banco"><b>Banco 3</b>Lógica de enemigos de las fases 2 y 3: Capataz, CONTRATUERCA, torretas.<span class="libre">2.479 bytes libres</span></div>
+  </div>
+  <div class="comun"><b>Bloque común ($FC00 en cada banco):</b> marcador, motor de sonido, puntuación en BCD, colocación de objetos, saltos entre bancos y arranque.</div>
+  <h3>Un cuadro de pantalla</h3>
+  <div class="cuadro"><div class="vs">VSYNC 3</div><div class="vb">VBLANK 37</div><div class="k" style="grid-column:span 3">Pantalla visible 192 líneas</div><div class="os">Overscan 30</div></div>
+  <p class="pie">262 líneas NTSC por cuadro. La lógica pesada va en el overscan y la preparación del dibujo en el VBLANK, siempre con temporizador.</p>
+  <h3>Los dos kernels</h3>
+  <table>
+    <tr><th style="width:30mm">Kernel</th><th>Cómo dibuja</th></tr>
+    <tr><td>Bandas (fase 1)</td><td>Seis bandas de 4 líneas de separación y 25 de cuerpo. En cada separación se recolocan los sprites, así hay dos objetos por banda sin parpadeo. Filas de 2 líneas con color propio.</td></tr>
+    <tr><td>Vuelo libre (fases 2 y 3)</td><td>TUERCA se dibuja en toda la pantalla con la técnica SkipDraw. Cada banda tiene su enemigo, su copia de sprites y su puntero de proyectil.</td></tr>
+  </table>
+  <h3>Sonido</h3>
+  <p>Dos canales sin música continua. Cada efecto es un barrido de frecuencia con decaimiento de volumen. La muerte de TUERCA y la gran explosión final no se pueden interrumpir y usan los dos canales a la vez.</p>
+  <h3>Memoria</h3>
+  <p>Los 128 bytes de RAM se reparten entre variables comunes (puntuación, vidas, fase, sonido) y una zona superpuesta que la fase 1 y las fases 2 y 3 usan cada una a su manera.</p>
+  <div class="folio">5</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">05</span>Cómo se comprobó</h2>
+  <p class="lead">Nada se entregó sin pasar por un arnés que cuenta las líneas de cada cuadro en el emulador Stella: la v1.0 no se sale de 262 en ninguna prueba.</p>
+  <table>
+    <tr><th>Prueba</th><th>Qué hace</th><th style="text-align:right">Cuadros</th><th style="text-align:right">Fuera de 262</th></tr>
+    <tr><td>Partida guionizada</td><td>Juego al azar con disparos, de título a fin de partida, varias veces</td><td class="n">20.000</td><td class="n">0</td></tr>
+    <tr><td>Quieto, vaivén, azar, círculo</td><td>Cuatro estilos de juego automáticos</td><td class="n">4 × 10.000</td><td class="n">0</td></tr>
+    <tr><td>ROM de prueba fase 2</td><td>Arranca en la fábrica en alerta</td><td class="n">6.000</td><td class="n">0</td></tr>
+    <tr><td>ROM de prueba fase 3</td><td>Arranca en el duelo con CONTRATUERCA</td><td class="n">6.000</td><td class="n">0</td></tr>
+  </table>
+  <p>Además, el arnés guarda la RAM de cada cuadro y vuelca imágenes de los cuadros elegidos. Así se comprobaron muertes, impactos, cambios de fase y el final de CONTRATUERCA, y se midió cuánto aguanta un jugador automático.</p>
+  <h3>Problemas que hubo que resolver</h3>
+  <table>
+    <tr><th style="width:62mm">Síntoma</th><th>Causa y arreglo</th></tr>
+    <tr><td>TUERCA disparaba en tres sitios a la vez</td><td>Los misiles se copian con los sprites. El rayo pasó a ser la bola.</td></tr>
+    <tr><td>Líneas de más con el depósito lleno</td><td>Cálculo del color de columna dentro del kernel. Se precalcula fuera.</td></tr>
+    <tr><td>Cuadros de 263 o 16 líneas al cambiar de fase</td><td>El salto de banco caía a mitad de cuadro. Cada banco arranca con su sincronía vertical.</td></tr>
+    <tr><td>Cuadros de 310 líneas en la fase 3</td><td>Una llamada a la lógica de enemigos seguía apuntando al banco viejo tras moverla al banco 3.</td></tr>
+    <tr><td>La boca de CONTRATUERCA nunca se abría</td><td>Comparación equivocada al reiniciar su ciclo.</td></tr>
+    <tr><td>Un fantasma de TUERCA en el título</td><td>Restos en el registro retardado del sprite. Se vacía tras activarlo.</td></tr>
+    <tr><td>Raya roja junto a la R de GAME OVER</td><td>Una columna de letras cruzaba página de memoria y retrasaba un ciclo la escritura. Ninguna columna cruza ya.</td></tr>
+    <tr><td>El banco 0 se desbordaba con 8 KB</td><td>La ROM pasó de 8 a 16 KB, con un banco por tarea.</td></tr>
+  </table>
+  <div class="folio">6</div>
+</section>
+
+<section class="pag">
+  <h2><span class="num">06</span>Estado de la v1.0</h2>
+  <p class="lead">El juego está completo y jugable de principio a fin. Quedan tres comprobaciones que el emulador no puede hacer por sí solo.</p>
+  <table>
+    <tr><th style="width:44mm">Pendiente</th><th>Por qué importa</th></tr>
+    <tr><td>Escuchar el sonido</td><td>El arnés no graba audio: los estampidos y el gran final se diseñaron sin poder escucharlos en las pruebas.</td></tr>
+    <tr><td>Dificultad con personas</td><td>Los tiempos de supervivencia se midieron con jugadores automáticos. Las partidas de Tony son la referencia buena.</td></tr>
+    <tr><td>Hardware real</td><td>Todo está verificado en Stella. Falta probarlo en una consola con un cartucho flash tipo Harmony.</td></tr>
+  </table>
+  <h3>Del GDD que no entró</h3>
+  <ul>
+    <li><b>Mordisco magnético</b> y <b>cabezazo</b>: quedaron fuera del alcance de la v1.0.</li>
+    <li><b>Cuatro dificultades con SELECT</b> e <b>interruptor de dificultad</b>: la consola solo usa RESET para empezar.</li>
+    <li><b>Vidas extra</b> por puntuación.</li>
+    <li><b>Versión PAL</b>: el juego es NTSC.</li>
+  </ul>
+  <p>Hay sitio para cualquiera de ellas: el banco 3 tiene casi 2,5 KB libres.</p>
+  <h3>Lo que se entrega</h3>
+  <table>
+    <tr><th>Archivo</th><th>Contenido</th></tr>
+    <tr><td class="mono">CABEZA_DE_GUERRA_v1.0.bin</td><td>La ROM, 16 KB F6, NTSC</td></tr>
+    <tr><td class="mono">CABEZA_DE_GUERRA_v1.0_fuentes.zip</td><td>Código fuente completo, generador de textos, ROMs de prueba y LEEME. Reconstruye una ROM idéntica byte a byte.</td></tr>
+    <tr><td class="mono">CABEZA_DE_GUERRA_v1.0_Instrucciones.pdf</td><td>Manual del cartucho</td></tr>
+    <tr><td class="mono">CABEZA_DE_GUERRA_v1.0_Atlas.pdf</td><td>Sprites, paletas y pantallas sacados de la ROM</td></tr>
+    <tr><td class="mono">CABEZA_DE_GUERRA_v1.0_Memoria.pdf</td><td>Este documento</td></tr>
+  </table>
+  <div class="folio">7</div>
+</section>
+</body></html>

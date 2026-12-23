@@ -1,0 +1,57 @@
+BANCO DE TRABAJO PARA ATARI 2600
+Montado para CABEZA DE GUERRA (2026)
+
+Que hay aqui
+  arnes/harness.c      Arnes de pruebas sobre el nucleo libretro de Stella.
+                       Ejecuta N cuadros con un guion de mandos, guarda las
+                       lineas de cada cuadro (scanlines.txt), la RAM de cada
+                       cuadro (ram.bin, 128 bytes por cuadro) y vuelca a PPM
+                       los cuadros que se le pidan.
+  arnes/guiones/       Guiones de mandos usados en las pruebas.
+  stella/              Parche que anade a Stella la funcion
+                       retro_harness_scanlines() y la version usada.
+  ejemplo/             gen_text.py (textos de 48 px) y mkdebug.py (ROM de
+                       prueba que arranca en una fase concreta).
+  documentacion/       Plantillas de los PDF: estilo, manual, memoria,
+                       extractor de sprites desde la ROM, atlas y paleta
+                       NTSC de Stella.
+
+Montaje (Linux)
+  1. dasm:
+       git clone https://github.com/dasm-assembler/dasm.git
+       cd dasm && make
+     Los includes vcs.h y macro.h estan en dasm/machines/atari2600.
+  2. Stella como nucleo libretro:
+       git clone https://github.com/stella-emu/stella.git
+       cd stella && git checkout 6c074b814c5f02e87dcd4f77f2df0c3c023a4e60
+       git apply ../stella_libretro_lineas.patch
+       cd src/os/libretro && make
+     Sale stella_libretro.so.
+  3. Arnes:
+       gcc -O2 -o harness harness.c -I<stella>/src/os/libretro -ldl
+     (libretro.h esta en esa carpeta de Stella.)
+
+Uso
+  harness <nucleo.so> <rom.bin> <cuadros> <guion.txt> <carpeta> [cuadros a volcar...]
+  La carpeta de salida tiene que existir antes.
+
+  Guion: una linea por tramo, "inicio fin botones"
+    U D L R = direcciones, F = FIRE, S = SELECT, T = RESET
+    ej.  100 400 RF   (derecha y fuego del cuadro 100 al 400)
+
+  Comprobar las 262 lineas: cada linea de scanlines.txt es un cuadro;
+  cualquier valor distinto de 262 es un fallo (los primeros cuadros de
+  arranque pueden variar).
+
+Documentacion en PDF
+  Las plantillas son HTML que se imprimen con Chrome sin cabeceras:
+    google-chrome --headless=new --no-pdf-header-footer \
+      --print-to-pdf=salida.pdf file:///ruta/instrucciones.html
+  Fuentes: npm install @fontsource/press-start-2p @fontsource/ibm-plex-sans
+           @fontsource/ibm-plex-mono @fontsource/barlow-condensed
+  sprites.py lee los sprites directamente de la ROM: hay que cambiar las
+  direcciones de la tabla FR por las del juego nuevo (salen del .sym).
+
+Mejora pendiente
+  El arnes recibe el audio de Stella pero lo descarta. Guardarlo en WAV
+  permitiria escuchar los efectos de cada prueba.

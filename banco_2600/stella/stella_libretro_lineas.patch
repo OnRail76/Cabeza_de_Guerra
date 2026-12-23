@@ -1,0 +1,16 @@
+diff --git a/src/os/libretro/libretro.cxx b/src/os/libretro/libretro.cxx
+index c01631d..97aa39b 100644
+--- a/src/os/libretro/libretro.cxx
++++ b/src/os/libretro/libretro.cxx
+@@ -1957,3 +1957,11 @@ void retro_cheat_set(unsigned index, bool enabled, const char *code)
+ }
+ 
+ // NOLINTEND
++
++// --- harness hook (local build only): scanlines of the last completed frame
++#include "TIA.hxx"
++#include "Console.hxx"
++extern "C" unsigned retro_harness_scanlines(void)
++{
++  return stella.osystem().console().tia().scanlinesLastFrame();
++}
